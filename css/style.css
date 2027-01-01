@@ -1,35 +1,36 @@
 /* ==========================================================================
-   SYSS Physics · Entrance Portal (syssch.github.io)
-   Harmonized with SYSS Physics Practice, PhySim, and Physics Olympiad
+   SYSS Physics & Astronomy · Entrance Portal (syssch.github.io)
+   Unified visual family: Physics Practice, PhySim, PhO, and IOAA
    ========================================================================== */
 
 :root {
-  --bg-page: #f5f7fb;
+  --bg-page: #f8fafc;
   --bg-surface: #ffffff;
   --bg-subtle: #eef2f8;
 
-  --navy-950: #0a1630;
+  --navy-950: #0a1936;
   --navy-900: #0f2147;
   --navy-800: #18346e;
   --navy-700: #1f4894;
 
   --ink-primary: #0f172a;
   --ink-secondary: #475569;
-  --ink-muted: #64748b;
+  --ink-muted: #475569;
   --ink-inverse: #f8fafc;
   --ink-inverse-soft: #cbd5e1;
 
-  --accent: #1d4ed8;
-  --accent-hover: #1e40af;
+  --accent: #2563eb;
+  --accent-hover: #1d4ed8;
   --accent-soft: #eff6ff;
+  --blue-light: #60a5fa;
   --gold: #fbbf24;
 
   --border-light: #e2e8f0;
-  --border-hover: #bfd3f2;
+  --border-hover: #bfdbfe;
 
   --radius-sm: 8px;
   --radius-md: 14px;
-  --radius-lg: 20px;
+  --radius-lg: 16px;
 
   --shadow-card:
     0 1px 2px rgba(15, 23, 42, 0.04),
@@ -110,6 +111,65 @@ a {
 }
 
 /* ==========================================================================
+   Shared Platform Bar
+   ========================================================================== */
+
+.platform-bar {
+  position: relative;
+  z-index: 2;
+  background: rgba(10, 25, 54, 0.38);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.18);
+}
+
+.platform-bar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px 20px;
+  padding-block: 9px;
+}
+
+.platform-tag {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--blue-light);
+  white-space: nowrap;
+}
+
+.platform-links {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+
+.platform-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: none;
+  color: rgba(248, 250, 252, 0.82);
+  transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.platform-link:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #ffffff;
+}
+
+.platform-link.is-active {
+  background: rgba(96, 165, 250, 0.18);
+  color: #ffffff;
+  box-shadow: inset 0 0 0 1px rgba(96, 165, 250, 0.45);
+}
+
+/* ==========================================================================
    Header / Hero Band
    ========================================================================== */
 
@@ -136,7 +196,7 @@ a {
   position: relative;
   z-index: 1;
   padding-top: 34px;
-  padding-bottom: 38px;
+  padding-bottom: 40px;
 }
 
 .brand-row {
@@ -147,8 +207,8 @@ a {
 
 .brand-mark {
   flex-shrink: 0;
-  width: 50px;
-  height: 50px;
+  width: 52px;
+  height: 52px;
   border-radius: 14px;
   box-shadow: 0 8px 20px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.15);
 }
@@ -158,7 +218,7 @@ a {
   font-size: 13px;
   font-weight: 500;
   letter-spacing: 0.015em;
-  color: #93c5fd;
+  color: var(--blue-light);
   margin-bottom: 2px;
 }
 
@@ -169,19 +229,95 @@ a {
 .brand-title {
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(28px, 3.8vw, 36px);
+  font-size: clamp(28px, 3.8vw, 38px);
   font-weight: 800;
   line-height: 1.12;
   letter-spacing: -0.025em;
   color: #ffffff;
 }
 
+.brand-title-accent {
+  color: var(--gold);
+}
+
 .hero-lead {
-  margin: 14px 0 0;
-  max-width: 620px;
+  margin: 16px 0 0;
+  max-width: 680px;
   font-size: 15.5px;
-  line-height: 1.58;
+  line-height: 1.6;
   color: var(--ink-inverse-soft);
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 18px 24px;
+  margin-top: 24px;
+}
+
+.hero-stats {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hero-stats li {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  color: #e2e8f0;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(148, 163, 184, 0.24);
+  border-radius: 999px;
+  padding: 5px 12px;
+}
+
+.hero-ctas {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.hero-cta-primary,
+.hero-cta-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: var(--radius-md);
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+}
+
+.hero-cta-primary {
+  background: var(--gold);
+  color: var(--navy-950);
+}
+
+.hero-cta-primary:hover {
+  background: #fcd34d;
+  transform: translateY(-1px);
+}
+
+.hero-cta-secondary {
+  border: 1px solid rgba(148, 163, 184, 0.36);
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.hero-cta-secondary:hover {
+  background: rgba(255, 255, 255, 0.13);
+  border-color: rgba(191, 219, 254, 0.6);
 }
 
 /* ==========================================================================
@@ -190,8 +326,8 @@ a {
 
 .portal-main {
   flex: 1;
-  padding-top: 30px;
-  padding-bottom: 38px;
+  padding-top: 34px;
+  padding-bottom: 44px;
 }
 
 .section-header {
@@ -220,13 +356,13 @@ a {
 
 .portal-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 22px;
   align-items: stretch;
 }
 
 /* ==========================================================================
-   Site Cards
+   Site Cards (uniform four-card treatment)
    ========================================================================== */
 
 .site-card {
@@ -237,7 +373,7 @@ a {
   background: var(--bg-surface);
   border: 1px solid var(--border-light);
   border-radius: var(--radius-lg);
-  padding: 24px 24px 20px;
+  padding: 26px 26px 20px;
   box-shadow: var(--shadow-card);
   transition:
     transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
@@ -261,15 +397,15 @@ a {
   align-items: flex-start;
   justify-content: space-between;
   gap: 12px;
-  margin-bottom: 18px;
+  margin-bottom: 20px;
 }
 
 .card-emblem {
-  width: 52px;
-  height: 52px;
-  border-radius: 13px;
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
   flex-shrink: 0;
-  box-shadow: 0 6px 14px -4px rgba(15, 33, 71, 0.22);
+  box-shadow: 0 6px 14px -4px rgba(15, 33, 71, 0.24);
   transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -280,10 +416,10 @@ a {
 .card-path {
   font-family: var(--font-mono);
   font-size: 12.5px;
-  font-weight: 500;
-  color: var(--ink-muted);
+  font-weight: 600;
+  color: var(--ink-secondary);
   background: var(--bg-subtle);
-  padding: 4px 10px;
+  padding: 5px 11px;
   border-radius: 999px;
   letter-spacing: -0.01em;
   transition: background-color 0.2s ease, color 0.2s ease;
@@ -297,8 +433,9 @@ a {
 .card-category {
   margin: 0 0 5px;
   font-size: 12.5px;
-  font-weight: 600;
-  letter-spacing: 0.02em;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
   color: var(--accent);
 }
 
@@ -318,9 +455,9 @@ a {
 }
 
 .card-desc {
-  margin: 0 0 18px;
+  margin: 0 0 20px;
   font-size: 14.5px;
-  line-height: 1.58;
+  line-height: 1.6;
   color: var(--ink-secondary);
   flex: 1;
 }
@@ -336,19 +473,19 @@ a {
 
 .card-meta li {
   font-size: 12px;
-  font-weight: 500;
+  font-weight: 600;
   color: var(--ink-secondary);
   background: var(--bg-page);
   border: 1px solid var(--border-light);
   border-radius: 6px;
-  padding: 3px 8px;
+  padding: 4px 9px;
 }
 
 .card-cta {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding-top: 14px;
+  padding-top: 15px;
   border-top: 1px solid var(--border-light);
   font-family: var(--font-display);
   font-size: 14.5px;
@@ -378,12 +515,12 @@ a {
 }
 
 /* ==========================================================================
-   Footer
+   Shared Footer
    ========================================================================== */
 
 .site-footer {
   border-top: 1px solid var(--border-light);
-  background: rgba(255, 255, 255, 0.72);
+  background: rgba(255, 255, 255, 0.78);
   padding: 18px 0;
   font-size: 13.5px;
   color: var(--ink-muted);
@@ -394,24 +531,25 @@ a {
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 12px 24px;
+  gap: 10px 24px;
 }
 
 .footer-brand {
   margin: 0;
+  font-weight: 500;
 }
 
 .footer-links {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 16px;
+  gap: 8px 18px;
 }
 
 .footer-links a {
   text-decoration: none;
   color: var(--ink-secondary);
-  font-weight: 500;
+  font-weight: 600;
   transition: color 0.15s ease;
 }
 
@@ -505,7 +643,7 @@ a {
   }
 
   .site-card {
-    padding: 20px 18px 18px;
+    padding: 22px 20px 18px;
   }
 
   .hero-ornament {
@@ -515,7 +653,7 @@ a {
   }
 }
 
-@media (max-width: 860px) {
+@media (max-width: 760px) {
   .portal-grid {
     grid-template-columns: 1fr;
     gap: 16px;
@@ -531,6 +669,11 @@ a {
   .site-card {
     padding: 22px 22px 18px;
   }
+
+  .hero-actions {
+    align-items: flex-start;
+    flex-direction: column;
+  }
 }
 
 @media (max-width: 680px) {
@@ -538,8 +681,27 @@ a {
     padding-inline: 18px;
   }
 
+  .platform-bar-inner {
+    gap: 6px;
+    padding-block: 8px;
+  }
+
+  .platform-tag {
+    font-size: 10.5px;
+  }
+
+  .platform-links {
+    gap: 2px;
+    margin-inline: -6px;
+  }
+
+  .platform-link {
+    padding: 5px 9px;
+    font-size: 12.5px;
+  }
+
   .header-inner {
-    padding-top: 30px;
+    padding-top: 28px;
     padding-bottom: 34px;
   }
 
@@ -578,11 +740,6 @@ a {
     margin-bottom: 16px;
   }
 
-  .portal-grid {
-    grid-template-columns: 1fr;
-    gap: 16px;
-  }
-
   .site-card {
     padding: 22px 20px 18px;
     border-radius: 16px;
@@ -593,8 +750,8 @@ a {
   }
 
   .card-emblem {
-    width: 48px;
-    height: 48px;
+    width: 50px;
+    height: 50px;
     border-radius: 12px;
   }
 
@@ -628,11 +785,14 @@ a {
   .card-emblem,
   .card-arrow,
   .card-path,
-  .card-title {
+  .card-title,
+  .hero-cta-primary,
+  .hero-cta-secondary {
     transition: none;
   }
 
-  .site-card:hover {
+  .site-card:hover,
+  .hero-cta-primary:hover {
     transform: none;
   }
 
