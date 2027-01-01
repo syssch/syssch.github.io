@@ -975,14 +975,6 @@ a {
   .hero-banner .hero-ornament { width: 300px; height: 300px; opacity: 0.14; }
 }
 /* Portal-specific additions inside the canonical banner */
-.hero-banner .hero-actions {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 16px;
-  margin-top: 22px;
-}
 .hero-banner .hero-stats li {
   font-family: 'JetBrains Mono', ui-monospace, monospace;
   font-size: 12.5px;
@@ -993,7 +985,6 @@ a {
   border-radius: 999px;
   padding: 6px 12px;
 }
-.hero-banner .hero-ctas { display: flex; flex-wrap: wrap; gap: 10px; }
 .hero-banner .hero-cta-primary,
 .hero-banner .hero-cta-secondary {
   display: inline-flex;
@@ -1017,4 +1008,41 @@ a {
 }
 .hero-banner .hero-cta-primary:hover,
 .hero-banner .hero-cta-secondary:hover { background: #1d4ed8; }
+.hero-banner .hero-cta-row > a { margin-top: 0; }
+.portal-quick-card {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+}
+.portal-quick-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12.5px;
+  margin-bottom: 10px;
+}
+.portal-quick-label { font-weight: 600; color: #e2e8f0; }
+.portal-quick-count {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: #93c5fd;
+}
+.portal-quick-links { display: grid; gap: 6px; }
+.portal-quick-links a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 10px;
+  border-radius: var(--radius-sm);
+  background: rgba(255, 255, 255, 0.05);
+  color: #e2e8f0;
+  font-size: 12.5px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+.portal-quick-links a:hover { background: rgba(255, 255, 255, 0.14); color: #ffffff; }
+.portal-quick-links a span { color: #fbbf24; }
 
